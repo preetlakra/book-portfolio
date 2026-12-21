@@ -64,8 +64,8 @@ button { cursor: pointer; }
   content: ""; position: absolute; inset: 7px 0; background:
     repeating-linear-gradient(90deg, #fff 0 2px, #c9cdd8 2px 3px);
 }
-.stack-right { right: -8px; border-radius: 0 14px 14px 0; box-shadow: 0 34px 50px -26px rgb(21 26 46 / .55); }
-.stack-left { left: -8px; border-radius: 14px 0 0 14px; box-shadow: 0 34px 50px -26px rgb(21 26 46 / .55); }
+.stack-right { width: calc(var(--w) + 8px); right: -8px; border-radius: 0 14px 14px 0; box-shadow: 0 34px 50px -26px rgb(21 26 46 / .55); }
+.stack-left { width: calc(var(--w) + 8px); left: -8px; border-radius: 14px 0 0 14px; box-shadow: 0 34px 50px -26px rgb(21 26 46 / .55); }
 .stack-right::after { right: 3px; left: 8px; }
 .stack-left::after { left: 3px; right: 8px; }
 .single .stack-left { display: none; }
