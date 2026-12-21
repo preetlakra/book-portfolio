@@ -5,17 +5,21 @@
   const ctx = canvas.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const GLYPHS = "01{}[]<>/\\;:=+*#$&";
-  const GAP = 28, REACH = 180;
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const GAP = touch ? 36 : 28, REACH = 180, MAX_SPARKS = touch ? 60 : 160;
   const pick = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
 
   let w, h, cells = [], trail = [], waves = [];
-  let px = -999, py = -999, energy = 0, angle = 0, then = performance.now();
+  let bg, px = -999, py = -999, energy = 0, angle = 0, then = performance.now();
 
   function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = touch ? 1 : Math.min(devicePixelRatio || 1, 2);
     w = innerWidth; h = innerHeight;
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, "#0c1030");
+    bg.addColorStop(1, "#1b1550");
     cells = [];
     for (let y = GAP / 2; y < h; y += GAP)
       for (let x = GAP / 2; x < w; x += GAP) cells.push({ x, y, c: pick() });
@@ -51,9 +55,6 @@
     angle += dt * (0.12 + energy);
     energy *= 0.96;
 
-    const bg = ctx.createLinearGradient(0, 0, w, h);
-    bg.addColorStop(0, "#0c1030");
-    bg.addColorStop(1, "#1b1550");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
@@ -103,7 +104,7 @@
     const a = Math.random() * Math.PI * 2;
     trail.push({ x, y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, life: 1, c: pick(),
                  hue: [42, 188, 320][(Math.random() * 3) | 0] });
-    if (trail.length > 160) trail.shift();
+    if (trail.length > MAX_SPARKS) trail.shift();
   }
 
   addEventListener("pointermove", (e) => {
@@ -120,10 +121,16 @@
     for (let i = 0; i < 22; i++) spark(e.clientX, e.clientY, 90 + Math.random() * 190);
   });
   document.documentElement.addEventListener("pointerleave", () => (px = py = -999));
+  // A lifted finger has no resting position, so let the glow go with it.
+  const lift = (e) => { if (e.pointerType === "touch") px = py = -999; };
+  addEventListener("pointerup", lift);
+  addEventListener("pointercancel", lift);
   addEventListener("resize", resize);
 
   function loop(now) {
-    if (!still.matches) draw(now);
+    // Full speed only while something is reacting; a slow tick is enough for idle gears.
+    const busy = waves.length || trail.length || energy > 0.05;
+    if (!still.matches && now - then >= (busy ? (touch ? 30 : 0) : 60)) draw(now);
     requestAnimationFrame(loop);
   }
   resize();
