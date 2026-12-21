@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name, portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="desk">
+    <h1 class="sr-only">Your Name, portfolio book</h1>
+
+    <div class="stage" id="stage">
+      <div class="book" id="book">
+        <div class="stack stack-left" aria-hidden="true"></div>
+        <div class="stack stack-right" aria-hidden="true"></div>
+        <div class="slot slot-left" id="slotLeft"></div>
+        <div class="slot slot-right" id="slotRight"></div>
+        <div class="sheet" id="sheet" hidden>
+          <div class="face face-front"></div>
+          <div class="face face-back"></div>
+        </div>
+        <nav class="tabs" id="tabs" aria-label="Chapters"></nav>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="arrow" id="prev" aria-label="Previous page">&#8592;</button>
+      <div class="progress">
+        <input type="range" id="scrub" min="0" value="0" step="1" aria-label="Jump to page">
+        <p id="status" aria-live="polite"></p>
+      </div>
+      <button type="button" class="arrow" id="next" aria-label="Next page">&#8594;</button>
+    </div>
+    <p class="hint">Drag a page, click its edge, or use the arrow keys.</p>
+  </main>
+
+  <!-- ===== PAGES: edit your content here. Keep an even number of pages. ===== -->
+  <div id="pages" hidden>
+
+    <article class="page cover" data-label="Cover">
+      <p class="cover-year">2026</p>
+      <h2 class="cover-title">Your<br>Name</h2>
+      <p class="cover-sub">A portfolio of things designed and built.</p>
+      <button type="button" class="pill" data-go="1">Open the book</button>
+      <span class="ribbon" aria-hidden="true"></span>
+    </article>
+
+    <article class="page" data-label="About" data-tab="About">
+      <h2>Hello</h2>
+      <p class="lead">I'm a developer and designer who likes interfaces that feel good to touch.</p>
+      <p>I work across front end, product design and the small details in between. Replace this with two or three sentences about who you are and what you care about.</p>
+      <dl class="facts">
+        <div><dt>Based in</dt><dd>Your city</dd></div>
+        <div><dt>Role</dt><dd>Front-end developer</dd></div>
+        <div><dt>Status</dt><dd>Open to new work</dd></div>
+      </dl>
+    </article>
+
+    <article class="page" data-label="Contents">
+      <h2>Contents</h2>
+      <ol class="toc">
+        <li><button type="button" data-go="1">About</button></li>
+        <li><button type="button" data-go="3">Selected work</button></li>
+        <li><button type="button" data-go="7">Experience</button></li>
+        <li><button type="button" data-go="8">Skills</button></li>
+        <li><button type="button" data-go="9">Contact</button></li>
+      </ol>
+    </article>
+
+    <article class="page project" data-label="Project: Tideline" data-tab="Work">
+      <figure class="art art-tide" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></figure>
+      <h2>Tideline</h2>
+      <p>A surf forecast that reads like a weather note from a friend instead of a wall of charts.</p>
+      <ul class="tags"><li>React</li><li>TypeScript</li><li>D3</li></ul>
+      <details><summary>What I did</summary><p>Designed the reading flow, built the chart components and cut first load to under a second.</p></details>
+      <a class="link" href="#" data-placeholder>Visit project</a>
+    </article>
+
+    <article class="page project" data-label="Project: Ledgerly">
+      <figure class="art art-ledger" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></figure>
+      <h2>Ledgerly</h2>
+      <p>Expense splitting for flatmates, with balances that settle in as few payments as possible.</p>
+      <ul class="tags"><li>Node</li><li>Postgres</li><li>TypeScript</li></ul>
+      <details><summary>What I did</summary><p>Wrote the settlement algorithm, the API and the receipts import.</p></details>
+      <a class="link" href="#" data-placeholder>Visit project</a>
+    </article>
+
+    <article class="page project" data-label="Project: Orbit">
+      <figure class="art art-orbit" aria-hidden="true"><i></i><i></i><i></i></figure>
+      <h2>Orbit</h2>
+      <p>A focus timer where each finished session adds a planet to your own small solar system.</p>
+      <ul class="tags"><li>React</li><li>Canvas</li><li>Figma</li></ul>
+      <details><summary>What I did</summary><p>Owned design and build, from first sketch to offline support.</p></details>
+      <a class="link" href="#" data-placeholder>Visit project</a>
+    </article>
+
+    <article class="page project" data-label="Project: Fieldnotes">
+      <figure class="art art-notes" aria-hidden="true"><i></i><i></i><i></i><i></i></figure>
+      <h2>Fieldnotes</h2>
+      <p>A plain-text notebook for researchers that works with no connection and syncs later.</p>
+      <ul class="tags"><li>TypeScript</li><li>Node</li><li>Figma</li></ul>
+      <details><summary>What I did</summary><p>Built the editor and the sync layer, and ran five rounds of user testing.</p></details>
+      <a class="link" href="#" data-placeholder>Visit project</a>
+    </article>
+
+    <article class="page" data-label="Experience" data-tab="Career">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li><time>2024 to now</time><h3>Front-end developer</h3><p>Company name. Design system and customer dashboard.</p></li>
+        <li><time>2022 to 2024</time><h3>Product designer</h3><p>Studio name. Mobile and web products for early teams.</p></li>
+        <li><time>2018 to 2022</time><h3>B.Tech, Computer Science</h3><p>University name.</p></li>
+      </ol>
+    </article>
+
+    <article class="page" data-label="Skills" data-tab="Skills">
+      <h2>Skills</h2>
+      <p>Pick one to see where I've used it.</p>
+      <div class="skills">
+        <button type="button" aria-pressed="false">React</button>
+        <button type="button" aria-pressed="false">TypeScript</button>
+        <button type="button" aria-pressed="false">Node</button>
+        <button type="button" aria-pressed="false">Postgres</button>
+        <button type="button" aria-pressed="false">D3</button>
+        <button type="button" aria-pressed="false">Canvas</button>
+        <button type="button" aria-pressed="false">Figma</button>
+      </div>
+      <ul class="used" aria-live="polite"></ul>
+    </article>
+
+    <article class="page" data-label="Contact" data-tab="Contact">
+      <h2>Say hello</h2>
+      <p class="lead">Have a project or a role in mind? Write to me.</p>
+      <p class="email">you@example.com</p>
+      <button type="button" class="pill" data-copy="you@example.com">Copy email</button>
+      <ul class="socials">
+        <li><a href="#" data-placeholder>GitHub</a></li>
+        <li><a href="#" data-placeholder>LinkedIn</a></li>
+        <li><a href="#" data-placeholder>Résumé</a></li>
+      </ul>
+    </article>
+
+    <article class="page" data-label="Now">
+      <h2>Right now</h2>
+      <p>Learning WebGL, rebuilding my personal site and reading about typography.</p>
+      <p>That's the last page. Thanks for reading.</p>
+      <button type="button" class="pill" data-go="0">Close the book</button>
+    </article>
+
+    <article class="page cover back" data-label="Back cover">
+      <p class="cover-sub">Made page by page.</p>
+      <button type="button" class="pill" data-go="0">Start again</button>
+    </article>
+  </div>
+
+  <script src="js/book.js"></script>
+</body>
+</html>
