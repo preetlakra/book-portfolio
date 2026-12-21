@@ -15,6 +15,14 @@ python3 -m http.server 8000
 Drag a page, click near its outer edge, use the arrow keys (Home and End jump to the covers),
 the arrow buttons, the slider, the chapter tabs or the contents page.
 
+## The robot and background
+
+The robot walks along the bottom of the screen. One click says hi; a double click offers your WhatsApp chat.
+Paste your link into `data-whatsapp` in `index.html`, in the form `https://wa.me/` followed by your country code
+and number, digits only. The link is visible to anyone who views the site.
+
+The code-and-gears background is in `js/backdrop.js`; the robot is in `js/bot.js`.
+
 ## Make it yours
 
 All content is in the `#pages` block of `index.html`; the text there is placeholder.
