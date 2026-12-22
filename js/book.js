@@ -4,7 +4,7 @@
   const front = sheet.querySelector(".face-front"), back = sheet.querySelector(".face-back");
   const store = $("pages"), tabs = $("tabs"), scrub = $("scrub");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const narrow = matchMedia("(max-width: 760px)");
+  const narrow = matchMedia("(max-width: 760px), (max-width: 1100px) and (orientation: portrait)");
 
   const pages = [...store.children];
   const last = pages.length - 1;
@@ -13,7 +13,7 @@
   pages.forEach((page, i) => {
     const body = document.createElement("div");
     body.className = "body";
-    body.append(...[...page.childNodes].filter((n) => !n.classList?.contains("ribbon")));
+    body.append(...[...page.childNodes].filter((n) => !(n.classList && n.classList.contains("ribbon"))));
     page.prepend(body);
     if (i > 0 && i < last) page.insertAdjacentHTML("beforeend", `<span class="folio">${i}</span>`);
   });
@@ -75,6 +75,8 @@
       place(back, to[0]);
     }
     sheet.hidden = false;
+    front.style.visibility = p < 0.5 ? "visible" : "hidden";
+    back.style.visibility = p < 0.5 ? "hidden" : "visible";
     sheet.style.transform = `rotateY(${-180 * p}deg)`;
     sheet.style.opacity = single && p > 0.5 ? 2 - 2 * p : 1;
     const shade = Math.sin(p * Math.PI) * 0.8;
@@ -128,7 +130,7 @@
       t.removeAttribute("aria-current");
       if (+t.dataset.page <= Math.max(...shown)) active = t;
     });
-    if (view < views().length - 1) active?.setAttribute("aria-current", "true");
+    if (active && view < views().length - 1) active.setAttribute("aria-current", "true");
     history.replaceState(null, "", view ? `#page-${shown[0]}` : location.pathname + location.search);
   }
 
@@ -144,15 +146,15 @@
 
   /* ---------- dragging and edge clicks ---------- */
   let drag = null;
-  const interactive = "button, a, input, summary, .tabs";
+  const interactive = "button, a, summary";
 
   book.addEventListener("pointerdown", (e) => {
-    if (anim || e.button !== 0 || e.target.closest(interactive)) return;
+    if (anim || e.button !== 0 || e.target.closest("input, .tabs")) return;
     const slot = e.target.closest(".slot");
     if (!slot) return;
     const rect = slot.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, width: rect.width, rel: x,
+    drag = { control: !!e.target.closest(interactive), id: e.pointerId, x: e.clientX, y: e.clientY, width: rect.width, rel: x,
              left: slot === slotL, dir: 0, p: 0, t: e.timeStamp, v: 0, lastX: e.clientX };
   });
 
@@ -179,7 +181,7 @@
     drag = null;
     if (!d.dir) {
       const moved = Math.hypot(e.clientX - d.x, e.clientY - d.y);
-      if (e.type !== "pointerup" || moved > 8) return;
+      if (e.type !== "pointerup" || moved > 8 || d.control) return; // taps on buttons are theirs
       // A click near the outer edge turns the page; the closed covers open from anywhere.
       const [l, r] = views()[current];
       const closed = !single && (l === null || r === null);
@@ -189,6 +191,10 @@
       else if (!d.left && d.rel > 0.8) go(current + 1);
       return;
     }
+    // A swipe that began on a button or link turns the page without also pressing it.
+    const swallow = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+    addEventListener("click", swallow, true);
+    setTimeout(() => removeEventListener("click", swallow, true), 0);
     const travel = d.dir === 1 ? d.p : 1 - d.p;
     const flicked = -d.v * d.dir > 0.4;
     const commit = e.type === "pointerup" && (travel > 0.35 || flicked);
@@ -241,19 +247,23 @@
         .filter((p) => p.classList.contains("project"))
         .filter((p) => [...p.querySelectorAll(".tags li")].some((t) => t.textContent === skill.textContent))
         .map((p) => p.querySelector("h2").textContent);
-      skill.closest(".page").querySelector(".used").replaceChildren(
+      const used = skill.closest(".page").querySelector(".used");
+      used.textContent = "";
+      used.append(
         ...names.map((n) => Object.assign(document.createElement("li"), { textContent: n }))
       );
     }
   });
 
-  narrow.addEventListener("change", () => {
+  const onResize = () => {
     const page = views()[current].find((i) => i !== null);
     single = narrow.matches;
     book.classList.toggle("single", single);
     current = viewOf(page);
     if (!anim) rest();
-  });
+  };
+  if (narrow.addEventListener) narrow.addEventListener("change", onResize);
+  else narrow.addListener(onResize); // Safari before 14
 
   book.classList.toggle("single", single);
   const hash = location.hash.match(/^#page-(\d+)$/);

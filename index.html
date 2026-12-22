@@ -7,8 +7,18 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <canvas id="backdrop" aria-hidden="true"></canvas>
   <main class="desk">
     <h1 class="sr-only">Preet Lakra, portfolio book</h1>
+
+    <div class="controls">
+      <button type="button" class="arrow" id="prev" aria-label="Previous page">&#8592;</button>
+      <div class="progress">
+        <input type="range" id="scrub" min="0" value="0" step="1" aria-label="Jump to page">
+        <p id="status" aria-live="polite"></p>
+      </div>
+      <button type="button" class="arrow" id="next" aria-label="Next page">&#8594;</button>
+    </div>
 
     <div class="stage" id="stage">
       <div class="book" id="book">
@@ -24,15 +34,6 @@
       </div>
     </div>
 
-    <div class="controls">
-      <button type="button" class="arrow" id="prev" aria-label="Previous page">&#8592;</button>
-      <div class="progress">
-        <input type="range" id="scrub" min="0" value="0" step="1" aria-label="Jump to page">
-        <p id="status" aria-live="polite"></p>
-      </div>
-      <button type="button" class="arrow" id="next" aria-label="Next page">&#8594;</button>
-    </div>
-    <p class="hint">Drag a page, click its edge, or use the arrow keys.</p>
   </main>
 
   <!-- ===== PAGES: edit your content here. Keep an even number of pages. ===== -->
@@ -153,6 +154,27 @@
     </article>
   </div>
 
+  <!-- Paste your WhatsApp chat link in data-whatsapp, e.g. https://wa.me/<country code and number> -->
+  <div class="bot" id="bot" data-whatsapp="">
+    <div class="bubble" id="bubble" role="status"></div>
+    <button type="button" id="botButton" aria-label="Robot helper. Press once to say hi, twice to chat on WhatsApp.">
+      <svg viewBox="0 0 60 70" width="60" height="70" aria-hidden="true">
+        <g class="leg leg-a"><path d="M23 52v11h-6" /></g>
+        <g class="leg leg-b"><path d="M37 52v11h6" /></g>
+        <path class="arm" d="M13 40l-7 8M47 40l7 8" />
+        <rect class="shell" x="15" y="36" width="30" height="19" rx="7" />
+        <path class="antenna" d="M30 11V5" />
+        <circle class="lamp" cx="30" cy="5" r="4" />
+        <rect class="shell" x="8" y="11" width="44" height="27" rx="11" />
+        <rect class="screen" x="13" y="16" width="34" height="17" rx="7" />
+        <g class="eyes"><circle cx="23" cy="24" r="3" /><circle cx="37" cy="24" r="3" /></g>
+        <path class="core" d="M26 45h8" />
+      </svg>
+    </button>
+  </div>
+
   <script src="js/book.js"></script>
+  <script src="js/backdrop.js"></script>
+  <script src="js/bot.js"></script>
 </body>
 </html>
